@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Layout: foto grande de Norman y un panel blanco encima, con filas separadas por líneas finas */
-:root{--bg:#fff;--soft:#f5f4f1;--fg:#0e0e0e;--muted:#66635d;--line:#e6e3dc;--gold:#c9a13b;--bad:#9e2318;--body:Inter,system-ui,sans-serif;color-scheme:light}
+:root{--bg:#fff;--soft:#f5f4f1;--fg:#0e0e0e;--muted:#66635d;--line:#e6e3dc;--gold:#c9a13b;--bad:#9e2318;--good:#3f8f5b;--body:Inter,system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font:15px/1.45 var(--body);-webkit-font-smoothing:antialiased}
 main{max-width:460px;margin:auto;padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
@@ -51,7 +51,7 @@ li>div{flex:1 1 170px;min-width:0;overflow-wrap:anywhere;white-space:pre-line}li
 dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding-block:8px;border-top:1px solid var(--line)}
 dt{color:var(--muted);font-size:.9rem}dd{margin:0;overflow-wrap:anywhere;white-space:pre-line}
 .small{font-size:.85rem;min-height:38px;margin-top:6px}li .small{margin:0}.sure{color:var(--bad);border-color:var(--bad)}
-#msg{position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--bg);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;color:var(--bad)}
+#msg{pointer-events:none;position:fixed;left:16px;right:16px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:5;background:var(--bg);border:2px solid var(--gold);border-radius:14px;padding:10px 14px;color:var(--bad)}
 html,body{overflow:hidden;overscroll-behavior:none;touch-action:pan-y;width:100%;height:100%}
 main{position:fixed;top:env(safe-area-inset-top,0px);bottom:0;left:0;right:0;margin:0 auto;padding:0;display:flex;flex-direction:column;overflow:clip}
 .hero{height:210px;flex:none}
@@ -63,6 +63,30 @@ input::-webkit-date-and-time-value{text-align:left;margin:0}
 .photo svg{width:22px;height:22px;fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linejoin:round}
 #days li{display:block;border:0;padding:0 0 8px}
 h3{margin:0 0 4px;font-size:1rem}
+.day{grid-template-columns:42px minmax(0,1fr) 42px 52px}#monthbtn{font-size:.85rem;font-weight:600;color:var(--gold);padding:0 4px}
+.day svg{width:20px;height:20px;fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block;margin:auto}
+.chips{display:flex;flex-wrap:wrap;gap:5px;padding:6px 0 4px 92px}.chips:empty{display:none}
+.chip{min-height:34px;padding:2px 9px;font-size:.82rem;background:var(--soft)}.chip.now{background:var(--bg);border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.status button{min-height:42px;padding:0 4px;font-size:.85rem;display:flex;align-items:center;justify-content:center;gap:6px}
+.status button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.status i,.dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.dot{margin-right:6px}
+[data-s=ok] i,.dot.ok{background:var(--good)}[data-s=algo] i,.dot.algo{background:var(--gold)}[data-s=mal] i,.dot.mal{background:var(--bad)}
+.need{outline:2px solid var(--bad);outline-offset:3px;border-radius:12px}
+#t-mes .bar{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;text-align:center;font-weight:600;border-bottom:1px solid var(--line);padding-bottom:6px}
+#t-mes .bar button{border:0;padding:0;font-size:1.4rem}
+.grid7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;padding-block:12px;text-align:center}
+.grid7 b{font-size:.75rem;font-weight:500;color:var(--muted)}
+.cell{min-height:46px;padding:0;border-radius:12px;border:1px solid transparent;font-weight:500;position:relative}
+.cell[class*="st-"]::after{content:"";position:absolute;left:50%;bottom:5px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%}
+.cell.st-ok::after{background:var(--good)}.cell.st-algo::after{background:var(--gold)}.cell.st-mal::after{background:var(--bad)}.cell.st-none::after{background:#bdbab3}
+.cell.today{border-color:var(--fg)}.cell.sel{background:var(--fg);color:var(--bg)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.85rem;color:var(--muted);padding-bottom:6px}.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:12px;padding:12px;font:13px/1.5 var(--body);margin:8px 0}
+#wchart svg{width:100%;height:auto;display:block}#wchart text{fill:var(--muted);font-size:11px}
+summary[data-old]::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none}
+@media (max-width:380px){.chips{padding-left:0}}
 @media (max-height:520px){.hero{height:90px}.photo{bottom:30px}}
 </style>
 <style>#login{position:fixed;inset:0;z-index:20;background:#fff;display:grid;place-items:center;padding:24px}#login>div{width:100%;max-width:340px;display:grid;gap:12px}#login label{display:grid;gap:4px;color:var(--muted)}#loginmsg{color:var(--bad)}</style>
@@ -84,13 +108,22 @@ h3{margin:0 0 4px;font-size:1rem}
 <p id="msg" role="status">Cargando…</p>
 
 <section id="t-diario">
- <div class="day"><button type="button" id="prev" aria-label="Día anterior">‹</button><input type="date" id="date" aria-label="Día del registro"><button type="button" id="nextday" aria-label="Día siguiente">›</button></div>
+ <div class="day"><button type="button" id="prev" aria-label="Día anterior">‹</button><input type="date" id="date" aria-label="Día del registro"><button type="button" id="nextday" aria-label="Día siguiente">›</button><button type="button" id="monthbtn" aria-label="Ver el mes completo">Mes</button></div>
  <form id="dform"><fieldset disabled>
-  <div class="row"><span>Mañana</span><div class="pair"><input type="time" id="d-mt" aria-label="Hora, Mañana"><input id="d-mf" placeholder="Qué comió" aria-label="Qué comió, Mañana"></div></div><div class="row"><span>Noche</span><div class="pair"><input type="time" id="d-nt" aria-label="Hora, Noche"><input id="d-nf" placeholder="Qué comió" aria-label="Qué comió, Noche"></div></div><div class="row"><span>Cacas</span><div class="count"><div class="step" data-for="d-pn"></div><input id="d-ps" placeholder="Estado" aria-label="Estado, Cacas"></div></div><div class="row"><span>Vómitos</span><div class="count"><div class="step" data-for="d-vn"></div><input id="d-vs" placeholder="Detalles" aria-label="Detalles, Vómitos"></div></div>
+  <div class="row"><span>Mañana</span><div class="pair"><input type="time" id="d-mt" aria-label="Hora, Mañana"><input id="d-mf" placeholder="Cantidad o notas" aria-label="Qué comió, Mañana"></div></div><div class="chips" data-m="m"><button type="button" class="chip now">Ahora</button><button type="button" class="chip" data-k="pienso" aria-pressed="true">Pienso</button><button type="button" class="chip" data-k="lata" aria-pressed="false">Lata</button><button type="button" class="chip" data-k="chuche" aria-pressed="false">Chuche</button></div><input type="hidden" id="d-mk"><div class="row"><span>Noche</span><div class="pair"><input type="time" id="d-nt" aria-label="Hora, Noche"><input id="d-nf" placeholder="Cantidad o notas" aria-label="Qué comió, Noche"></div></div><div class="chips" data-m="n"><button type="button" class="chip now">Ahora</button><button type="button" class="chip" data-k="pienso" aria-pressed="true">Pienso</button><button type="button" class="chip" data-k="lata" aria-pressed="false">Lata</button><button type="button" class="chip" data-k="chuche" aria-pressed="false">Chuche</button></div><input type="hidden" id="d-nk"><div class="row"><span>Cacas</span><div class="count"><div class="step" data-for="d-pn"></div><input id="d-ps" placeholder="Estado" aria-label="Estado, Cacas"></div></div><div class="row"><span>Vómitos</span><div class="count"><div class="step" data-for="d-vn"></div><input id="d-vs" placeholder="Detalles" aria-label="Detalles, Vómitos"></div></div>
+  <div class="row"><label for="d-w">Peso</label><input id="d-w" inputmode="decimal" placeholder="kg (opcional)"></div>
   <div class="row"><label for="d-c">Notas</label><textarea id="d-c" rows="1" placeholder="Comentarios"></textarea></div>
+  <div class="row" id="strow"><span>Día</span><div class="status" id="stbox" role="group" aria-label="Cómo ha ido el día"><button type="button" data-s="ok" aria-pressed="false" aria-label="Todo ha ido bien"><i></i>Bien</button><button type="button" data-s="algo" aria-pressed="false" aria-label="Ha pasado algo"><i></i>Algo</button><button type="button" data-s="mal" aria-pressed="false" aria-label="Ha pasado algo muy malo"><i></i>Muy mal</button></div></div><input type="hidden" id="d-st">
   <button type="button" class="primary" id="dsave">Guardar día</button>
  </fieldset></form>
- <ul id="days"></ul>
+<ul id="days"></ul>
+</section>
+
+<section id="t-mes" hidden>
+ <div class="bar"><button type="button" id="mprev" aria-label="Mes anterior">‹</button><span id="mtitle"></span><button type="button" id="mnext" aria-label="Mes siguiente">›</button></div>
+ <div class="grid7" id="mgrid"></div>
+ <div class="legend"><span><i style="background:var(--good)"></i>Todo bien</span><span><i style="background:var(--gold)"></i>Pasó algo</span><span><i style="background:var(--bad)"></i>Muy malo</span><span><i style="background:#bdbab3"></i>Sin valorar</span></div>
+ <button type="button" class="primary" id="mback">Volver al día</button>
 </section>
 
 <section id="t-citas" hidden>
@@ -119,26 +152,34 @@ h3{margin:0 0 4px;font-size:1rem}
  </fieldset></form>
  <h2>Vacunas</h2><ul id="vaccines"></ul>
  <details><summary>Añadir vacuna</summary><form class="in" id="vform"><fieldset disabled>
-  <div class="row"><label for="v-name">Vacuna</label><input id="v-name" maxlength="80"></div><div class="row"><label for="v-date">Fecha</label><input type="date" id="v-date"></div>
+  <div class="row"><label for="v-name">Vacuna</label><input id="v-name" maxlength="80"></div><div class="row"><label for="v-date">Fecha</label><input type="date" id="v-date"></div><div class="row"><label for="v-next">Próxima dosis</label><input type="date" id="v-next"></div>
   <button type="button" class="primary" id="vsave">Añadir vacuna</button>
  </fieldset></form></details>
- <details><summary>Copia de seguridad</summary><div class="in"><p class="muted">Los datos se comparten entre vosotros dos. Descarga una copia de vez en cuando.</p><button type="button" class="small" id="export">Descargar copia</button><p class="muted" style="padding-block:10px 4px">Recuperar una copia</p><input type="file" id="import" accept=".json,application/json" aria-label="Recuperar una copia"><button type="button" class="small" id="logout">Cerrar sesión</button></div></details>
+ <div id="wbox" hidden><h2>Peso</h2><div id="wchart"></div></div>
+ <h2>Resumen para el veterinario</h2>
+ <div class="row"><label for="r-days">Periodo</label><select id="r-days"><option value="7">Últimos 7 días</option><option value="30" selected>Últimos 30 días</option><option value="90">Últimos 90 días</option></select></div>
+ <button type="button" class="primary" id="rmake">Crear resumen</button>
+ <div id="rbox" hidden><pre id="rtext"></pre><button type="button" class="small" id="rcopy">Copiar texto</button></div>
+ <details><summary id="bsum">Copia de seguridad</summary><div class="in"><p class="muted">Los datos se comparten entre vosotros dos. Descarga una copia de vez en cuando.</p><button type="button" class="small" id="export">Descargar copia</button><p class="muted" style="padding-block:10px 4px">Recuperar una copia</p><input type="file" id="import" accept=".json,application/json" aria-label="Recuperar una copia"><button type="button" class="small" id="logout">Cerrar sesión</button></div></details>
 </section>
 </div>
 <nav id="nav"></nav>
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const DKEYS=['mt','mf','nt','nf','pn','ps','vn','vs','c'],PKEYS=['name','birth','sex','breed','color','weight','neut','chip','vet','care'];
+const DKEYS=['mt','mf','mk','nt','nf','nk','pn','ps','vn','vs','w','st','c'],PKEYS=['name','birth','sex','breed','color','weight','neut','chip','vet','care'];
 let docs={},col=null,dirty=false,pdirty=false,photo='',editing=null,timer=null,queue=Promise.resolve();
 const pad=n=>String(n).padStart(2,'0');
 const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fmt=s=>new Date(s+'T00:00').toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'});
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
-const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
+let sayT=0;
+// los avisos dejan pasar los toques y desaparecen solos; ms=0 los mantiene (estado, no error puntual)
+const say=(t,ms=5000)=>{clearTimeout(sayT);$('msg').textContent=t;$('msg').hidden=!t;if(t&&ms)sayT=setTimeout(()=>say(''),ms)};
 const flash=(b,t,back)=>{b.textContent=t;setTimeout(()=>b.textContent=back,1500)};
 const of=p=>Object.entries(docs).filter(([k])=>k.startsWith(p)).map(([id,v])=>({...v,id}));
-let current=iso(new Date());
+let current=iso(new Date()),who='',offline=!navigator.onLine;
+addEventListener('offline',()=>{offline=true;render()});addEventListener('online',()=>{offline=false;render()});
 
 // escrituras en cola: una cada vez
 function write(id,data){
@@ -149,7 +190,7 @@ function write(id,data){
 
 const names=['Diario','Citas','Ficha'],keys=['diario','citas','ficha'];
 keys.forEach((k,i)=>{const b=el('button',names[i]);b.type='button';b.setAttribute('aria-pressed',!i);
- b.onclick=()=>{[...$('nav').children].forEach(x=>x.setAttribute('aria-pressed',x===b));keys.forEach(n=>$('t-'+n).hidden=n!==k);$('sheet').scrollTop=0};$('nav').append(b)});
+ b.onclick=()=>{[...$('nav').children].forEach(x=>x.setAttribute('aria-pressed',x===b));keys.forEach(n=>$('t-'+n).hidden=n!==k);$('t-mes').hidden=true;$('sheet').scrollTop=0};$('nav').append(b)});
 
 document.querySelectorAll('.step').forEach(s=>{
  const id=s.dataset.for,i=el('input');i.id=id;i.type='number';i.min=0;i.inputMode='numeric';i.value=0;i.setAttribute('aria-label','Número');
@@ -161,13 +202,29 @@ let editDay=false,drafts={};
 try{drafts=JSON.parse(localStorage.getItem('diario-gato-borrador')||'{}')}catch{}
 const keepDrafts=()=>{try{localStorage.setItem('diario-gato-borrador',JSON.stringify(drafts))}catch{}};
 const readForm=()=>Object.fromEntries(DKEYS.map(k=>[k,$('d-'+k).value]));
-function fillDay(){const d=drafts[current]||docs['d-'+current]||{};for(const k of DKEYS)$('d-'+k).value=d[k]??(k==='pn'||k==='vn'?0:'')}
+function fillDay(){const doc=docs['d-'+current],d=drafts[current]||doc||{};
+ for(const k of DKEYS)$('d-'+k).value=d[k]??(k==='pn'||k==='vn'?0:k==='mk'||k==='nk'?(doc?'':'pienso'):'');
+ paintChoices()}
+function paintChoices(){
+ document.querySelectorAll('.chips').forEach(box=>{const on=$('d-'+box.dataset.m+'k').value.split(',');box.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',on.includes(b.dataset.k)))});
+ document.querySelectorAll('#stbox button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===$('d-st').value))}
+document.querySelectorAll('.chips').forEach(box=>{
+ const m=box.dataset.m;
+ box.querySelector('.now').onclick=()=>{const d=new Date();$('d-'+m+'t').value=pad(d.getHours())+':'+pad(d.getMinutes());changed()};
+ box.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{
+  const h=$('d-'+m+'k'),on=h.value.split(',').filter(Boolean),i=on.indexOf(b.dataset.k);
+  if(i<0)on.push(b.dataset.k);else on.splice(i,1);
+  h.value=['pienso','lata','chuche'].filter(k=>on.includes(k)).join(',');paintChoices();changed()})});
+document.querySelectorAll('#stbox button').forEach(b=>b.onclick=()=>{$('d-st').value=b.dataset.s;$('strow').classList.remove('need');paintChoices();changed()});
 function showForm(){const closed=!!docs['d-'+current]&&!editDay&&!drafts[current];$('dform').hidden=closed}
 function changed(){dirty=true;const base=drafts[current]?._base||docs['d-'+current]||{};drafts[current]={...readForm(),_base:base};keepDrafts()}
 async function saveDay(){
  const date=current,d=readForm(),latest=docs['d-'+date]||{},base=drafts[date]?._base||latest;
  for(const k of DKEYS){const was=base[k]??(k==='pn'||k==='vn'?0:'');if(String(d[k])===String(was)&&latest[k]!==undefined)d[k]=latest[k]}
  d.pn=Math.max(0,Math.floor(+d.pn||0));d.vn=Math.max(0,Math.floor(+d.vn||0));
+ const w=String(d.w).trim().replace(',','.');if(w&&!(+w>=.3&&+w<=30))return say('Escribe el peso en kg, por ejemplo 4,2.');d.w=w?String(+w):'';
+ if(!d.st){$('strow').classList.add('need');$('strow').scrollIntoView({block:'center'});return say('Marca cómo ha ido el día: bien, algo o muy mal.')}
+ if(who)d.by=who;
  $('dsave').disabled=true;
  if(await write('d-'+date,d)){delete drafts[date];keepDrafts();dirty=false;editDay=false;render();
   document.getElementById('card-'+date)?.scrollIntoView({block:'center'})}
@@ -187,12 +244,27 @@ $('dsave').onclick=saveDay;
 document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>e.preventDefault());
 const rows=(list)=>list.map(([t,v])=>{const r=el('div');r.append(el('dt',t),el('dd',v));return r});
 const join=(...x)=>x.filter(v=>v!==''&&v!=null).join(' · ')||'Sin anotar';
+const KIND={pienso:'Pienso',lata:'Lata',chuche:'Chuche'},ST={ok:['Todo bien'],algo:['Pasó algo'],mal:['Muy malo']};
+const kindsText=k=>String(k||'').split(',').filter(x=>KIND[x]).map(x=>KIND[x]).join(', ');
+function statusRow(st){if(!ST[st])return null;const r=el('div'),dd=el('dd');dd.append(el('span',null,'dot '+st),document.createTextNode(ST[st][0]));r.append(el('dt','Día'),dd);return r}
 function dayCard(d){
  const day=d.id.slice(2),li=el('li'),dl=el('dl');li.id='card-'+day;
- dl.append(...rows([['Mañana',join(d.mt,d.mf)],['Noche',join(d.nt,d.nf)],['Cacas',join(d.pn,d.ps)],['Vómitos',join(d.vn,d.vs)],['Notas',d.c||'Sin anotar']]));
+ const sr=statusRow(d.st);
+ dl.append(...(sr?[sr]:[]),...rows([['Mañana',join(d.mt,kindsText(d.mk),d.mf)],['Noche',join(d.nt,kindsText(d.nk),d.nf)],['Cacas',join(d.pn,d.ps)],['Vómitos',join(d.vn,d.vs)],['Notas',d.c||'Sin anotar'],...(d.w?[['Peso',d.w+' kg']]:[]),...(d.by?[['Última edición',d.by]]:[])]));
  const b=el('button','Editar','small');b.type='button';b.onclick=()=>{go(day);editDay=true;showForm();$('sheet').scrollTop=0};
  li.append(dl,b);return li}
 
+async function saveFile(name,type,text){
+ try{const dl=await window.claude?.use?.('downloads');if(dl){await dl.save({filename:name,data:text});return}}catch(e){if(e&&e.code==='declined')return}
+ const a=el('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();a.remove()}
+const icsText=t=>String(t||'').replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\r?\n/g,'\\n');
+const nextDay=d=>{const x=new Date(d+'T12:00');x.setDate(x.getDate()+1);return iso(x)};
+function icsFile(ev){
+ const c=x=>x.replace(/-/g,''),now=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,''),title='Norman: '+ev.title;
+ const alarm=t=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsText(title),'TRIGGER:'+t,'END:VALARM'];
+ return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Norman//ES','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+ev.id+'@norman','DTSTAMP:'+now,
+  'DTSTART;VALUE=DATE:'+c(ev.from),'DTEND;VALUE=DATE:'+c(nextDay(ev.to||ev.from)),'SUMMARY:'+icsText(title),'DESCRIPTION:'+icsText(ev.desc),
+  ...alarm('-PT15H'),...alarm('PT9H'),'END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function delButton(id){const x=el('button','Borrar','small');x.type='button';
  x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='¿Seguro?';return}write(id,null)};return x}
 function list(id,items,empty){$(id).replaceChildren(...(items.length?items:[el('li',empty,'muted')]))}
@@ -208,13 +280,18 @@ $('asave').onclick=async e=>{const b=e.currentTarget;
  b.disabled=true;
  if(await write(editing||'c-'+Date.now(),a)){resetA();$('abox').open=false}
  b.disabled=false};
-function appt(a){const ed=el('button','Editar','small');ed.type='button';
+function appt(a){
+ const cal=el('button','Calendario','small');cal.type='button';cal.onclick=()=>saveFile('norman-'+a.from+'.ics','text/calendar',icsFile(a));
+ if(a.booster)return item(a.title,['Vacuna · '+fmt(a.from)+(a.overdue?' · vencida':'')],a.overdue?[]:[cal]);
+ const ed=el('button','Editar','small');ed.type='button';
  ed.onclick=()=>{editing=a.id;for(const k of ['kind','from','to','title','desc'])$('a-'+k).value=a[k]||'';$('atitle').textContent='Editar';$('acancel').hidden=false;$('abox').open=true;$('abox').scrollIntoView()};
- return item(a.title,[a.kind+' · '+fmt(a.from)+(a.to&&a.to!==a.from?' a '+fmt(a.to):''),a.desc],[ed,delButton(a.id)])}
+ const past=(a.to||a.from)<iso(new Date());
+ return item(a.title,[a.kind+' · '+fmt(a.from)+(a.to&&a.to!==a.from?' a '+fmt(a.to):''),a.desc],past?[ed,delButton(a.id)]:[cal,ed,delButton(a.id)])}
 
 $('vsave').onclick=async e=>{const b=e.currentTarget;
- const v={name:$('v-name').value.trim(),date:$('v-date').value};if(!v.name)return say('Escribe el nombre de la vacuna.');
+ const v={name:$('v-name').value.trim(),date:$('v-date').value,next:$('v-next').value};if(!v.name)return say('Escribe el nombre de la vacuna.');
  if(!v.date)return say('Elige la fecha de la vacuna.');
+ if(v.next&&v.next<=v.date)return say('La próxima dosis debe ser posterior a la fecha.');
  b.disabled=true;
  if(await write('v-'+Date.now(),v)){$('vform').reset();flash(b,'Vacuna añadida','Añadir vacuna')}
  b.disabled=false};
@@ -233,21 +310,79 @@ $('psave').onclick=async e=>{const b=e.currentTarget;
  if(await write('ficha',p)){pdirty=false;editFicha(false)}};
 function editFicha(on){$('prof').hidden=!on;$('info').hidden=$('pedit').hidden=on;if(!on){pdirty=false;render()}$('sheet').scrollTop=0}
 $('pedit').onclick=()=>editFicha(true);$('pcancel').onclick=()=>editFicha(false);
+let mon='';
+function openMonth(){mon=current.slice(0,7);$('t-diario').hidden=true;$('t-mes').hidden=false;drawMonth();$('sheet').scrollTop=0}
+function closeMonth(){$('t-mes').hidden=true;$('t-diario').hidden=false}
+function drawMonth(){
+ const [y,m]=mon.split('-').map(Number),first=new Date(y,m-1,1),days=new Date(y,m,0).getDate(),lead=(first.getDay()+6)%7,today=iso(new Date());
+ {const t=first.toLocaleDateString('es',{month:'long',year:'numeric'}).replace(' de ',' ');$('mtitle').textContent=t[0].toUpperCase()+t.slice(1)}
+ const cells=['L','M','X','J','V','S','D'].map(t=>el('b',t));
+ for(let i=0;i<lead;i++)cells.push(el('span'));
+ for(let d=1;d<=days;d++){
+  const id=y+'-'+pad(m)+'-'+pad(d),r=docs['d-'+id],b=el('button',String(d),'cell');b.type='button';
+  if(r)b.classList.add('st-'+(ST[r.st]?r.st:'none'));
+  if(id===today)b.classList.add('today');if(id===current)b.classList.add('sel');
+  b.setAttribute('aria-label',fmt(id)+(r?', '+(ST[r.st]?ST[r.st][0]:'sin valorar'):''));
+  b.onclick=()=>{go(id);closeMonth()};cells.push(b)}
+ $('mgrid').replaceChildren(...cells)}
+$('monthbtn').onclick=openMonth;$('mback').onclick=closeMonth;
+$('mprev').onclick=()=>{const [y,m]=mon.split('-').map(Number);mon=iso(new Date(y,m-2,1)).slice(0,7);drawMonth()};
+$('mnext').onclick=()=>{const [y,m]=mon.split('-').map(Number);mon=iso(new Date(y,m,1)).slice(0,7);drawMonth()};
+function drawWeight(ws){
+ $('wbox').hidden=!ws.length;if(!ws.length)return;
+ const last=ws[ws.length-1];
+ if(ws.length<2){$('wchart').replaceChildren(el('p','Último peso: '+last.w+' kg ('+fmt(last.day)+'). El gráfico aparece con dos pesos.','muted'));return}
+ const v=ws.map(x=>x.w),t=ws.map(x=>+new Date(x.day+'T12:00'));
+ let lo=Math.min(...v),hi=Math.max(...v);if(lo===hi){lo-=.5;hi+=.5}
+ const X=i=>44+(t[i]-t[0])/((t[t.length-1]-t[0])||1)*280,Y=n=>130-(n-lo)/(hi-lo)*110,tx=(a,b,s,an)=>`<text x="${a}" y="${b}" text-anchor="${an}">${s}</text>`;
+ $('wchart').innerHTML=`<svg viewBox="0 0 340 160" role="img" aria-label="Gráfico del peso en kg"><path d="M44 20H324M44 130H324" stroke="var(--line)" fill="none"/>${tx(38,24,hi.toFixed(1),'end')}${tx(38,134,lo.toFixed(1),'end')}<polyline fill="none" stroke="var(--fg)" stroke-width="2" points="${v.map((n,i)=>X(i).toFixed(1)+','+Y(n).toFixed(1)).join(' ')}"/>${v.map((n,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(n).toFixed(1)}" r="4" fill="var(--gold)"/>`).join('')}${tx(44,152,fmt(ws[0].day),'start')}${tx(324,152,fmt(last.day),'end')}</svg>`}
+function makeSummary(){
+ const n=+$('r-days').value,end=new Date(),st=new Date();st.setDate(end.getDate()-n+1);
+ const a=iso(st),b=iso(end),ds=of('d-').filter(d=>{const k=d.id.slice(2);return k>=a&&k<=b}).sort((x,y)=>x.id.localeCompare(y.id));
+ let pn=0,vn=0;ds.forEach(d=>{pn+=+d.pn||0;vn+=+d.vn||0});
+ const cnt={ok:0,algo:0,mal:0};ds.forEach(d=>{if(cnt[d.st]!==undefined)cnt[d.st]++});
+ const L=['Resumen de '+(docs.ficha?.name||'Norman'),fmt(a)+' a '+fmt(b)+' ('+n+' días)','','Días con registro: '+ds.length+' de '+n,'Cacas en total: '+pn,'Vómitos en total: '+vn,'Días que fueron bien: '+cnt.ok+' · Pasó algo: '+cnt.algo+' · Muy malos: '+cnt.mal];
+ const wv=ds.filter(d=>d.w&&!isNaN(+d.w));if(wv.length)L.push('Peso: '+wv[0].w+' kg ('+fmt(wv[0].id.slice(2))+')'+(wv.length>1?' → '+wv[wv.length-1].w+' kg ('+fmt(wv[wv.length-1].id.slice(2))+')':''));
+ const vd=ds.filter(d=>+d.vn>0).map(d=>fmt(d.id.slice(2))+' ('+d.vn+')');if(vd.length)L.push('Días con vómitos: '+vd.join(', '));
+ L.push('','Día a día:');
+ ds.forEach(d=>{const p=[];
+  if(ST[d.st])p.push('día: '+ST[d.st][0].toLowerCase());
+  if(d.mt||d.mf||d.mk)p.push('mañana '+join(d.mt,kindsText(d.mk),d.mf));if(d.nt||d.nf||d.nk)p.push('noche '+join(d.nt,kindsText(d.nk),d.nf));
+  p.push('cacas '+(d.pn||0)+(d.ps?' ('+d.ps+')':''));p.push('vómitos '+(d.vn||0)+(d.vs?' ('+d.vs+')':''));
+  if(d.w)p.push('peso '+d.w+' kg');if(d.c)p.push('notas: '+d.c);
+  L.push('- '+fmt(d.id.slice(2))+': '+p.join('; '))});
+ if(!ds.length)L.push('Sin registros en este periodo.');
+ const vac=of('v-').sort((x,y)=>y.date.localeCompare(x.date)).slice(0,10);
+ if(vac.length){L.push('','Vacunas:');vac.forEach(v=>L.push('- '+v.name+': '+fmt(v.date)+(v.next?' (próxima dosis '+fmt(v.next)+')':'')))}
+ return L.join('\n')}
+$('rmake').onclick=()=>{$('rtext').textContent=makeSummary();$('rbox').hidden=false;$('rcopy').textContent='Copiar texto'};
+$('rcopy').onclick=async e=>{const b=e.currentTarget;
+ try{await navigator.clipboard.writeText($('rtext').textContent);flash(b,'Copiado','Copiar texto')}
+ catch{const r=document.createRange();r.selectNodeContents($('rtext'));const g=getSelection();g.removeAllRanges();g.addRange(r);flash(b,'Selecciona y copia','Copiar texto')}};
+function bsum(){const sm=$('bsum');if(!sm)return;
+ let t=null;try{t=localStorage.getItem('norman-copia')}catch{}
+ const d=t?Math.floor((Date.now()-Number(t))/864e5):null;
+ sm.textContent='Copia de seguridad'+(d===null?' · sin copias aún':d>=1?' · hace '+d+(d===1?' día':' días'):' · hoy');
+ if(d===null||d>=30)sm.dataset.old='1';else delete sm.dataset.old}
 function showPhoto(){const src=docs.ficha?.photo||'',has=/^data:image\//.test(src);if(has&&$('avatar').dataset.s!==src){$('avatar').src=src;$('avatar').dataset.s=src}$('avatar').hidden=!has}
 
 function render(){
  const p=docs.ficha||{},today=iso(new Date());
- $('name').textContent=p.name||'Norman';$('sub').textContent=docs['d-'+today]?'Hoy registrado':'Hoy sin registrar';showPhoto();
- const info=[['Nombre',p.name||'Norman'],['Nacimiento',p.birth&&fmt(p.birth)],['Sexo',p.sex],['Raza',p.breed],['Color',p.color],['Peso',p.weight&&p.weight+' kg'],['Esterilizado',p.neut],['Microchip',p.chip],['Veterinario',p.vet],['Cuidados',p.care]];
+ $('name').textContent=p.name||'Norman';$('sub').textContent=(docs['d-'+today]?'Hoy registrado':new Date().getHours()>=20?'Falta registrar hoy':'Hoy sin registrar')+(offline?' · sin conexión':'');showPhoto();
+ const ws=of('d-').filter(d=>d.w&&!isNaN(+d.w)).sort((x,y)=>x.id.localeCompare(y.id)).map(d=>({day:d.id.slice(2),w:+d.w})),lw=ws[ws.length-1];
+ const info=[['Nombre',p.name||'Norman'],['Nacimiento',p.birth&&fmt(p.birth)],['Sexo',p.sex],['Raza',p.breed],['Color',p.color],['Peso',lw?lw.w+' kg · '+fmt(lw.day):p.weight&&p.weight+' kg'],['Esterilizado',p.neut],['Microchip',p.chip],['Veterinario',p.vet],['Cuidados',p.care]];
  $('info').replaceChildren(...rows(info.map(([t,v])=>[t,v||'—'])));
  if(!pdirty)for(const k of PKEYS)$('p-'+k).value=p[k]||'';
  if(!dirty&&!$('dform').contains(document.activeElement))fillDay();
  $('days').replaceChildren(...of('d-').filter(d=>d.id==='d-'+current).map(dayCard));
  showForm();
- const a=of('c-'),end=x=>x.to||x.from;
- list('coming',a.filter(x=>end(x)>=today).sort((x,y)=>x.from.localeCompare(y.from)).map(appt),'No hay citas ni recordatorios pendientes.');
+ const a=of('c-'),end=x=>x.to||x.from,lastV={};
+ of('v-').forEach(v=>{const k=(v.name||'').toLowerCase();if(!lastV[k]||v.date>lastV[k].date)lastV[k]=v});
+ const boosts=Object.values(lastV).filter(v=>v.next).map(v=>({id:v.id,from:v.next,title:'Refuerzo: '+v.name,desc:'Próxima dosis de '+v.name,booster:true,overdue:v.next<today}));
+ list('coming',[...a.filter(x=>end(x)>=today),...boosts].sort((x,y)=>x.from.localeCompare(y.from)).map(appt),'No hay citas ni recordatorios pendientes.');
  list('past',a.filter(x=>end(x)<today).sort((x,y)=>y.from.localeCompare(x.from)).map(appt),'Todavía no hay ninguna.');
- list('vaccines',of('v-').sort((a,b)=>b.date.localeCompare(a.date)).map(v=>item(v.name,[fmt(v.date)],[delButton(v.id)])),'Sin vacunas anotadas.');
+ list('vaccines',of('v-').sort((a,b)=>b.date.localeCompare(a.date)).map(v=>item(v.name,[fmt(v.date),v.next&&'Próxima dosis: '+fmt(v.next)],[delButton(v.id)])),'Sin vacunas anotadas.');
+ drawWeight(ws);bsum();if(!$('t-mes').hidden)drawMonth();
 }
 $('date').value=current;render();
 const CONFIG={apiKey:"AIzaSyBVY11Kl4jkN1DtmtGK_ErTZt_mL19kyUU",authDomain:"norman-a440f.firebaseapp.com",projectId:"norman-a440f",storageBucket:"norman-a440f.firebasestorage.app",messagingSenderId:"580874880602",appId:"1:580874880602:web:8e2c712a855c9e5f147a63"};
@@ -256,7 +391,7 @@ const ready=on=>document.querySelectorAll('fieldset').forEach(f=>f.disabled=!on)
 const gate=t=>{$('loginmsg').textContent=t};
 const denied=e=>e&&e.code==='permission-denied'?'Esta cuenta no tiene acceso. Revisa las reglas de Firebase.':'No se ha podido sincronizar. Revisa la conexión.';
 // sin conexión la escritura queda en cola: no bloqueamos la pantalla más de 4 s
-const soon=p=>{p.catch(e=>say(denied(e)));return Promise.race([p,new Promise(r=>setTimeout(r,4000))])};
+const soon=p=>{p.catch(e=>say(denied(e),0));return Promise.race([p,new Promise(r=>setTimeout(r,4000))])};
 try{
  firebase.initializeApp(CONFIG);
  const auth=firebase.auth(),db=firebase.firestore(),shared=db.collection('norman');
@@ -267,20 +402,21 @@ try{
   if(migrated)return;migrated=true;
   try{if(localStorage.getItem('norman-subido'))return;
    const old=Object.entries(JSON.parse(localStorage.getItem('diario-gato')||'{}')).filter(valid);
-   Promise.all(old.filter(([k])=>!docs[k]).map(([k,v])=>shared.doc(k).set(v))).then(()=>localStorage.setItem('norman-subido','1')).catch(e=>say(denied(e)))}catch{}}
+   Promise.all(old.filter(([k])=>!docs[k]).map(([k,v])=>shared.doc(k).set(v))).then(()=>localStorage.setItem('norman-subido','1')).catch(e=>say(denied(e),0))}catch{}}
  auth.onAuthStateChanged(user=>{
   if(stop){stop();stop=null}
   docs={};col=null;ready(false);render();
   $('login').hidden=!!user;
+  {const nm=user?(user.email||'').split('@')[0]:'';who=nm?nm[0].toUpperCase()+nm.slice(1):''}
   if(!user)return say('');
-  say('Cargando…');col={doc:id=>({set:v=>soon(shared.doc(id).set(v)),delete:()=>soon(shared.doc(id).delete())})};
+  say('Cargando…',0);col={doc:id=>({set:v=>soon(shared.doc(id).set(v)),delete:()=>soon(shared.doc(id).delete())})};
   stop=shared.onSnapshot({includeMetadataChanges:true},snap=>{
    docs={};snap.docs.forEach(d=>docs[d.id]=d.data());
    const server=!snap.metadata.fromCache;
    if(server||snap.docs.length){ready(true);say('')}
    render();
    if(server)migrate();
-  },e=>{ready(false);say(denied(e))});
+  },e=>{ready(false);say(denied(e),0)});
  });
  $('loginbtn').onclick=async()=>{
   const mail=$('l-mail').value.trim(),pass=$('l-pass').value;
@@ -290,8 +426,7 @@ try{
   catch(e){gate(e.code==='auth/network-request-failed'?'No hay conexión.':'Correo o contraseña incorrectos.')}};
  $('logout').onclick=()=>auth.signOut();
 }catch{gate('No se ha podido conectar. Revisa internet y vuelve a abrir la app.')}
-$('export').onclick=()=>{
- const a=el('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(docs)],{type:'application/json'}));a.download='copia-norman-'+iso(new Date())+'.json';document.body.append(a);a.click();a.remove()};
+$('export').onclick=async()=>{await saveFile('copia-norman-'+iso(new Date())+'.json','application/json',JSON.stringify(docs));try{localStorage.setItem('norman-copia',String(Date.now()))}catch{}bsum()};
 $('import').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f||!col)return;
  try{const ok=Object.entries(JSON.parse(await f.text())).filter(valid);
   if(!ok.length)throw 0;
