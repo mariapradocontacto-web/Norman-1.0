@@ -175,12 +175,13 @@ async function saveDay(){
 function go(date){if(!date)return;current=date;$('date').value=date;dirty=false;editDay=false;fillDay();render()}
 const shift=n=>{const d=new Date(current+'T12:00');d.setDate(d.getDate()+n);go(iso(d))};
 $('prev').onclick=()=>shift(-1);$('nextday').onclick=()=>shift(1);
-// deslizar a los lados cambia de día
+// deslizar a los lados cambia de día en cuanto el gesto es claro, sin esperar a levantar el dedo
 let sw=null;const diary=$('t-diario');
 diary.addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.length===1&&!e.target.closest('input,textarea,select')?{x:t.clientX,y:t.clientY}:null},{passive:true});
-diary.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;sw=null;
- if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)shift(dx<0?1:-1)},{passive:true});
-diary.addEventListener('touchcancel',()=>sw=null,{passive:true});$('date').onchange=e=>go(e.target.value);
+diary.addEventListener('touchmove',e=>{if(!sw)return;const t=e.touches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;
+ if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)*1.3){sw=null;shift(dx<0?1:-1)}},{passive:true});
+diary.addEventListener('touchend',()=>sw=null,{passive:true});
+diary.addEventListener('touchcancel',()=>sw=null,{passive:true});
 $('dform').oninput=changed;
 $('dsave').onclick=saveDay;
 document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>e.preventDefault());
@@ -232,7 +233,7 @@ $('psave').onclick=async e=>{const b=e.currentTarget;
  if(await write('ficha',p)){pdirty=false;editFicha(false)}};
 function editFicha(on){$('prof').hidden=!on;$('info').hidden=$('pedit').hidden=on;if(!on){pdirty=false;render()}$('sheet').scrollTop=0}
 $('pedit').onclick=()=>editFicha(true);$('pcancel').onclick=()=>editFicha(false);
-function showPhoto(){const src=docs.ficha?.photo||'',has=/^data:image\//.test(src);if(has)$('avatar').src=src;$('avatar').hidden=!has}
+function showPhoto(){const src=docs.ficha?.photo||'',has=/^data:image\//.test(src);if(has&&$('avatar').dataset.s!==src){$('avatar').src=src;$('avatar').dataset.s=src}$('avatar').hidden=!has}
 
 function render(){
  const p=docs.ficha||{},today=iso(new Date());
