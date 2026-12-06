@@ -61,7 +61,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;max-wi
 input::-webkit-date-and-time-value{text-align:left;margin:0}
 .photo{width:44px;height:44px;padding:0;display:grid;place-items:center}
 .photo svg{width:22px;height:22px;fill:none;stroke:var(--fg);stroke-width:1.7;stroke-linejoin:round}
-#days li{display:block;border-top:1px solid var(--line);padding:12px 0 8px}
+#days li{display:block;border:0;padding:0 0 8px}
 h3{margin:0 0 4px;font-size:1rem}
 @media (max-height:520px){.hero{height:90px}.photo{bottom:30px}}
 </style>
@@ -174,7 +174,13 @@ async function saveDay(){
  $('dsave').disabled=false}
 function go(date){if(!date)return;current=date;$('date').value=date;dirty=false;editDay=false;fillDay();render()}
 const shift=n=>{const d=new Date(current+'T12:00');d.setDate(d.getDate()+n);go(iso(d))};
-$('prev').onclick=()=>shift(-1);$('nextday').onclick=()=>shift(1);$('date').onchange=e=>go(e.target.value);
+$('prev').onclick=()=>shift(-1);$('nextday').onclick=()=>shift(1);
+// deslizar a los lados cambia de día
+let sw=null;const diary=$('t-diario');
+diary.addEventListener('touchstart',e=>{const t=e.touches[0];sw=e.touches.length===1&&!e.target.closest('input,textarea,select')?{x:t.clientX,y:t.clientY}:null},{passive:true});
+diary.addEventListener('touchend',e=>{if(!sw)return;const t=e.changedTouches[0],dx=t.clientX-sw.x,dy=t.clientY-sw.y;sw=null;
+ if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)shift(dx<0?1:-1)},{passive:true});
+diary.addEventListener('touchcancel',()=>sw=null,{passive:true});$('date').onchange=e=>go(e.target.value);
 $('dform').oninput=changed;
 $('dsave').onclick=saveDay;
 document.querySelectorAll('form').forEach(f=>f.onsubmit=e=>e.preventDefault());
@@ -184,7 +190,7 @@ function dayCard(d){
  const day=d.id.slice(2),li=el('li'),dl=el('dl');li.id='card-'+day;
  dl.append(...rows([['Mañana',join(d.mt,d.mf)],['Noche',join(d.nt,d.nf)],['Cacas',join(d.pn,d.ps)],['Vómitos',join(d.vn,d.vs)],['Notas',d.c||'Sin anotar']]));
  const b=el('button','Editar','small');b.type='button';b.onclick=()=>{go(day);editDay=true;showForm();$('sheet').scrollTop=0};
- li.append(el('h3',fmt(day)),dl,b);return li}
+ li.append(dl,b);return li}
 
 function delButton(id){const x=el('button','Borrar','small');x.type='button';
  x.onclick=()=>{if(!x.classList.contains('sure')){x.classList.add('sure');x.textContent='¿Seguro?';return}write(id,null)};return x}
