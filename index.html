@@ -90,8 +90,7 @@ h3{margin:0 0 4px;font-size:1rem}
   <div class="row"><label for="d-c">Notas</label><textarea id="d-c" rows="1" placeholder="Comentarios"></textarea></div>
   <button type="button" class="primary" id="dsave">Guardar día</button>
  </fieldset></form>
- <p class="muted" id="done" hidden style="padding-top:12px">Día guardado.</p>
- <h2>Registro</h2><ul id="days"></ul>
+ <ul id="days"></ul>
 </section>
 
 <section id="t-citas" hidden>
@@ -163,7 +162,7 @@ try{drafts=JSON.parse(localStorage.getItem('diario-gato-borrador')||'{}')}catch{
 const keepDrafts=()=>{try{localStorage.setItem('diario-gato-borrador',JSON.stringify(drafts))}catch{}};
 const readForm=()=>Object.fromEntries(DKEYS.map(k=>[k,$('d-'+k).value]));
 function fillDay(){const d=drafts[current]||docs['d-'+current]||{};for(const k of DKEYS)$('d-'+k).value=d[k]??(k==='pn'||k==='vn'?0:'')}
-function showForm(){const closed=!!docs['d-'+current]&&!editDay&&!drafts[current];$('dform').hidden=closed;$('done').hidden=!closed}
+function showForm(){const closed=!!docs['d-'+current]&&!editDay&&!drafts[current];$('dform').hidden=closed}
 function changed(){dirty=true;const base=drafts[current]?._base||docs['d-'+current]||{};drafts[current]={...readForm(),_base:base};keepDrafts()}
 async function saveDay(){
  const date=current,d=readForm(),latest=docs['d-'+date]||{},base=drafts[date]?._base||latest;
@@ -236,7 +235,7 @@ function render(){
  $('info').replaceChildren(...rows(info.map(([t,v])=>[t,v||'—'])));
  if(!pdirty)for(const k of PKEYS)$('p-'+k).value=p[k]||'';
  if(!dirty&&!$('dform').contains(document.activeElement))fillDay();
- list('days',of('d-').sort((a,b)=>b.id.localeCompare(a.id)).slice(0,30).map(dayCard),'Al guardar un día, su resumen aparecerá aquí.');
+ $('days').replaceChildren(...of('d-').filter(d=>d.id==='d-'+current).map(dayCard));
  showForm();
  const a=of('c-'),end=x=>x.to||x.from;
  list('coming',a.filter(x=>end(x)>=today).sort((x,y)=>x.from.localeCompare(y.from)).map(appt),'No hay citas ni recordatorios pendientes.');
